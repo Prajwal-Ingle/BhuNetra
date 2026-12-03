@@ -136,15 +136,15 @@ export const CropHealthPage: React.FC = () => {
                       <td className="py-2.5 px-3 text-[#4b5563]">{f.village_name}</td>
                       <td className="py-2.5 px-3 font-mono text-[#6b7280]">{f.area_hectares} ha</td>
                       <td className="py-2.5 px-3 font-mono font-medium">
-                        <span className={isHealthy ? 'text-agri-400' : isModerate ? 'text-amber-400' : 'text-red-400'}>
+                        <span className={isHealthy ? 'text-[#15803d]' : isModerate ? 'text-[#b45309]' : 'text-[#b91c1c]'}>
                           {ndvi ? ndvi.toFixed(3) : 'Pending'}
                         </span>
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className={`text-[10px] px-2 py-0.5 rounded font-medium ${
-                          isHealthy ? 'bg-agri-900/60 text-agri-400' :
-                          isModerate ? 'bg-amber-950/60 text-amber-400' :
-                          'bg-red-950/60 text-red-400'
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium border ${
+                          isHealthy ? 'bg-[#dcfce7] text-[#15803d] border-[#bbf7d0]' :
+                          isModerate ? 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]' :
+                          'bg-[#fee2e2] text-[#991b1b] border-[#fecaca]'
                         }`}>
                           {f.health_status}
                         </span>

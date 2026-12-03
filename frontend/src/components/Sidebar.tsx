@@ -71,7 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             title="BhuNetra Overview"
           >
             <div className="w-10 h-10 rounded-2xl bg-[#101322] flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform shrink-0 border border-[#232946]">
-              <img src="/logo.png" alt="BhuNetra Logo" className="w-full h-full object-contain" />
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="BhuNetra Logo" className="w-full h-full object-contain" />
             </div>
             {!collapsed && (
               <div className="min-w-0 overflow-hidden">

@@ -52,7 +52,7 @@ export const ReportsPage: React.FC = () => {
       title: 'Nagpur Master Agricultural Dossier',
       subtitle: 'Complete 14-taluka spatial evaluation with landcover & soil chemistry',
       icon: Globe2,
-      accent: 'border-brand-purple text-[#ff6f61] shadow-sm',
+      accent: 'border-[#ff6f61] text-[#ff6f61] shadow-sm',
       badge: 'Full District',
       regionDefault: 'Nagpur District, Maharashtra'
     },
@@ -132,7 +132,7 @@ export const ReportsPage: React.FC = () => {
           <button 
             onClick={handleGenerate}
             disabled={generating}
-            className="flex items-center space-x-1.5 bg-[#101322] hover:bg-[#101322]-dark text-white px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition disabled:opacity-50"
+            className="flex items-center space-x-1.5 bg-[#101322] hover:bg-[#1a1e33] text-white px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition disabled:opacity-50"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{generating ? 'Compiling PDF...' : 'Quick Compile PDF'}</span>
@@ -158,7 +158,7 @@ export const ReportsPage: React.FC = () => {
                 className={`p-5 rounded-3xl border cursor-pointer transition-all flex flex-col justify-between ${
                   isSelected
                     ? `bg-white ${tpl.accent} scale-[1.02]`
-                    : 'bg-white border-[#e2dfd7] hover:border-[#e2dfd7]-light hover:bg-white'
+                    : 'bg-white border-[#e2dfd7] hover:border-[#d5d2c9] hover:bg-white'
                 }`}
               >
                 <div>
@@ -166,7 +166,7 @@ export const ReportsPage: React.FC = () => {
                     <span className="w-9 h-9 rounded-2xl bg-[#faf9f6] border border-[#e2dfd7] flex items-center justify-center">
                       <Icon className="w-4 h-4" />
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#4b5563]">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#faf9f6] border border-[#e2dfd7] text-[#4b5563]">
                       {tpl.badge}
                     </span>
                   </div>
@@ -175,7 +175,7 @@ export const ReportsPage: React.FC = () => {
                 </div>
 
                 <div className="pt-3 mt-3 border-t border-[#e2dfd7] flex items-center justify-between text-xs font-medium">
-                  <span className={isSelected ? 'text-white' : 'text-[#6b7280]'}>
+                  <span className={isSelected ? 'text-[#ff6f61] font-semibold' : 'text-[#6b7280]'}>
                     {isSelected ? 'Active Selection' : 'Click to Select'}
                   </span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export const ReportsPage: React.FC = () => {
                 ].map((item, idx) => (
                   <label
                     key={idx}
-                    className="flex items-start space-x-3 p-3 rounded-2xl bg-[#faf9f6] border border-[#e2dfd7] cursor-pointer hover:border-[#e2dfd7]-light transition"
+                    className="flex items-start space-x-3 p-3 rounded-2xl bg-[#faf9f6] border border-[#e2dfd7] cursor-pointer hover:border-[#d5d2c9] transition"
                   >
                     <input
                       type="checkbox"
@@ -256,7 +256,7 @@ export const ReportsPage: React.FC = () => {
             <button
               onClick={handleGenerate}
               disabled={generating}
-              className="w-full bg-[#101322] hover:bg-[#101322]-dark text-white font-semibold text-xs py-3.5 rounded-full transition flex items-center justify-center space-x-2 disabled:opacity-50"
+              className="w-full bg-[#101322] hover:bg-[#1a1e33] text-white font-semibold text-xs py-3.5 rounded-full transition flex items-center justify-center space-x-2 disabled:opacity-50"
             >
               <FileText className="w-4 h-4" />
               <span>{generating ? 'Compiling Official PDF Dossier...' : 'Generate & Compile Official PDF Dossier'}</span>
@@ -289,7 +289,7 @@ export const ReportsPage: React.FC = () => {
                   <div className="text-[10px] font-mono text-[#ff6f61] uppercase tracking-widest font-bold">
                     GOVERNMENT OF MAHARASHTRA &bull; BHUNETRA
                   </div>
-                  <div className="text-sm font-extrabold text-white mt-1">
+                  <div className="text-sm font-extrabold text-[#111827] mt-1">
                     {regionName}
                   </div>
                   <div className="text-[10px] text-[#6b7280] mt-0.5">
@@ -394,10 +394,10 @@ export const ReportsPage: React.FC = () => {
                   <th className="py-3 px-4 font-semibold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-dark-border font-mono">
+              <tbody className="divide-y divide-[#e2dfd7] font-mono">
                 {reports.map((rpt, idx) => (
-                  <tr key={idx} className="hover:bg-white/5 transition">
-                    <td className="py-3 px-4 text-white font-semibold flex items-center space-x-2">
+                  <tr key={idx} className="hover:bg-[#faf9f6] transition">
+                    <td className="py-3 px-4 text-[#111827] font-semibold flex items-center space-x-2">
                       <FileText className="w-4 h-4 text-[#ff6f61] shrink-0" />
                       <span>{rpt.filename}</span>
                     </td>
@@ -410,7 +410,7 @@ export const ReportsPage: React.FC = () => {
                     <td className="py-3 px-4 text-right">
                       <a
                         href={rpt.download_url}
-                        download
+                        download={rpt.filename}
                         className="inline-flex items-center space-x-1.5 bg-[#faf9f6] hover:bg-[#101322] hover:text-white text-[#4b5563] px-3 py-1.5 rounded-xl border border-[#e2dfd7] text-xs transition font-sans font-medium"
                       >
                         <Download className="w-3.5 h-3.5" />

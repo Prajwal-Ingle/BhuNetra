@@ -59,12 +59,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onSelectPage }) => 
         {/* Tools: Search & Alerts (Crisp White Pills) */}
         <div className="flex items-center space-x-1.5">
           <button 
+            onClick={() => onSelectPage('crop-health')}
             className="w-8 h-8 rounded-full bg-white border border-[#e2dfd7] flex items-center justify-center text-[#6b7280] hover:text-[#111827] hover:border-slate-400 transition shadow-sm"
             title="Search Cadastral Parcels or Talukas"
           >
             <Search className="w-3.5 h-3.5" />
           </button>
           <button 
+            onClick={() => onSelectPage('ai-predictions')}
             className="w-8 h-8 rounded-full bg-white border border-[#e2dfd7] flex items-center justify-center text-[#6b7280] hover:text-[#111827] hover:border-slate-400 transition shadow-sm relative"
             title="Active Agricultural Advisories"
           >

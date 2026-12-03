@@ -40,30 +40,38 @@ export const SettingsPage: React.FC = () => {
 
           <div className="space-y-2 text-xs font-mono text-[#4b5563]">
             <div className="flex justify-between p-2 rounded-md bg-[#edece8] border border-[#e2dfd7]">
-              <span className="text-[#6b7280]">Host / Pooler:</span>
-              <span className="text-agri-400 font-semibold truncate max-w-[220px]">aws-1-ap-northeast-1.pooler.supabase.com</span>
+              <span className="text-[#6b7280]">Execution Runtime:</span>
+              <span className="text-agri-400 font-semibold truncate max-w-[220px]">
+                {health?.mode === 'browser-static' ? '100% Browser Static Engine' : 'Backend API + PostgreSQL'}
+              </span>
             </div>
             <div className="flex justify-between p-2 rounded-md bg-[#edece8] border border-[#e2dfd7]">
-              <span className="text-[#6b7280]">Port (Session / Direct):</span>
-              <span className="text-[#111827] font-semibold">5432 / 6543</span>
+              <span className="text-[#6b7280]">Spatial Query Engine:</span>
+              <span className="text-[#111827] font-semibold">
+                {health?.mode === 'browser-static' ? 'Turf.js + GeoJSON (Client)' : 'PostGIS 3.6 + GEOS'}
+              </span>
             </div>
             <div className="flex justify-between p-2 rounded-md bg-[#edece8] border border-[#e2dfd7]">
-              <span className="text-[#6b7280]">Database Name:</span>
-              <span className="text-agri-400 font-semibold">postgres</span>
+              <span className="text-[#6b7280]">ML Inference Engine:</span>
+              <span className="text-agri-400 font-semibold">
+                {health?.mode === 'browser-static' ? 'In-Browser RF & IsolationForest' : 'Scikit-learn API'}
+              </span>
             </div>
             <div className="flex justify-between p-2 rounded-md bg-[#edece8] border border-[#e2dfd7]">
-              <span className="text-[#6b7280]">User / Tenant:</span>
-              <span className="text-[#111827] truncate max-w-[220px]">postgres.ljsxodylzbexsjuiwgqf</span>
+              <span className="text-[#6b7280]">PDF Dossier Compiler:</span>
+              <span className="text-[#111827] truncate max-w-[220px]">
+                {health?.mode === 'browser-static' ? 'jsPDF Client Compiler' : 'ReportLab Server Compiler'}
+              </span>
             </div>
             <div className="flex justify-between p-2 rounded-md bg-[#edece8] border border-[#e2dfd7]">
-              <span className="text-[#6b7280]">PostGIS Extension:</span>
-              <span className="text-[#111827]">{health?.postgis_version || '3.3 Active'}</span>
+              <span className="text-[#6b7280]">Engine Capabilities:</span>
+              <span className="text-[#111827]">{health?.postgis_version || 'Active'}</span>
             </div>
             <div className="flex justify-between p-2 rounded-md bg-[#edece8] border border-[#e2dfd7]">
               <span className="text-[#6b7280]">Hosting Status:</span>
               <span className="text-agri-400 flex items-center space-x-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-agri-500"></span>
-                <span>Connected &amp; Synced</span>
+                <span>{health?.database === 'connected' ? 'Ready (Zero-Server Static)' : 'Connecting...'}</span>
               </span>
             </div>
           </div>

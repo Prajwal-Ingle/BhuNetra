@@ -164,8 +164,8 @@ export const LandUsePage: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="bg-[#edece8] p-3.5 rounded-md border border-[#e2dfd7] space-y-2">
                 <div className="text-[11px] text-[#6b7280]">Predicted Class:</div>
-                <div className="text-base font-semibold text-agri-400 flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-agri-500" />
+                <div className="text-base font-semibold text-[#15803d] flex items-center space-x-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-agri-600" />
                   <span>{prediction.predicted_class}</span>
                 </div>
                 <div className="flex justify-between text-[#4b5563] font-mono text-[11px] pt-1 border-t border-[#e2dfd7]">
@@ -174,7 +174,7 @@ export const LandUsePage: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-[#4b5563] font-mono text-[11px]">
                   <span className="text-[#6b7280]">Synthesized NDVI:</span>
-                  <span className="font-semibold text-agri-400">{prediction.ndvi.toFixed(3)}</span>
+                  <span className="font-semibold text-[#15803d]">{prediction.ndvi.toFixed(3)}</span>
                 </div>
               </div>
             </div>

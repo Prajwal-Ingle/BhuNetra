@@ -219,7 +219,7 @@ export const AiPredictionsPage: React.FC = () => {
           {chResult && (
             <div className="bg-[#edece8] p-3 rounded-md border border-[#e2dfd7] text-xs space-y-1">
               <div className="text-[11px] text-[#6b7280]">Model Prediction:</div>
-              <div className="font-semibold text-agri-400 text-sm">{chResult.predicted_health}</div>
+              <div className="font-semibold text-[#15803d] text-sm">{chResult.predicted_health}</div>
               <div className="flex justify-between text-[#6b7280] text-[11px] font-mono pt-1 border-t border-[#e2dfd7]">
                 <span>Confidence:</span>
                 <span className="text-[#111827] font-medium">{(chResult.confidence_score * 100).toFixed(1)}%</span>
@@ -273,7 +273,7 @@ export const AiPredictionsPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full bg-hydro-600 hover:bg-hydro-500 text-[#111827] text-xs py-2 rounded-md font-medium transition"
+              className="w-full bg-hydro-600 hover:bg-hydro-500 text-white text-xs py-2 rounded-md font-medium transition"
             >
               Evaluate Anomaly Score
             </button>
@@ -282,7 +282,7 @@ export const AiPredictionsPage: React.FC = () => {
           {anomResult && (
             <div className="bg-[#edece8] p-3 rounded-md border border-[#e2dfd7] text-xs space-y-1">
               <div className="text-[11px] text-[#6b7280]">Diagnosis:</div>
-              <div className={`font-semibold text-sm ${anomResult.is_anomaly ? 'text-red-400' : 'text-agri-400'}`}>
+              <div className={`font-semibold text-sm ${anomResult.is_anomaly ? 'text-[#b91c1c]' : 'text-[#15803d]'}`}>
                 {anomResult.is_anomaly ? 'Significant Anomaly Detected' : 'Normal Phenological Trend'}
               </div>
               <div className="text-[11px] text-[#6b7280] pt-1 border-t border-[#e2dfd7]">
@@ -335,7 +335,7 @@ export const AiPredictionsPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full bg-amber-600 hover:bg-amber-500 text-[#111827] text-xs py-2 rounded-md font-medium transition"
+              className="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs py-2 rounded-md font-medium transition"
             >
               Assess Drought Category
             </button>
@@ -344,7 +344,7 @@ export const AiPredictionsPage: React.FC = () => {
           {drResult && (
             <div className="bg-[#edece8] p-3 rounded-md border border-[#e2dfd7] text-xs space-y-1">
               <div className="text-[11px] text-[#6b7280]">Risk Assessment:</div>
-              <div className="font-semibold text-amber-400 text-sm">{drResult.risk_level}</div>
+              <div className="font-semibold text-[#b45309] text-sm">{drResult.risk_level}</div>
               <div className="flex justify-between text-[#6b7280] text-[11px] font-mono pt-1 border-t border-[#e2dfd7]">
                 <span>Score:</span>
                 <span className="text-[#111827] font-medium">{(drResult.confidence_score * 100).toFixed(1)}%</span>

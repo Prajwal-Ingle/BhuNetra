@@ -121,7 +121,7 @@ export const SatellitePage: React.FC = () => {
       resolution: '10m GSD',
       glow: 'shadow-sm',
       borderColor: 'border-brand-iris/60',
-      badgeColor: 'bg-[#f04f78]/15 text-[#f04f78]-glow border-brand-iris/30',
+      badgeColor: 'bg-[#f04f78]/15 text-[#f04f78] border-[#f04f78]/30',
       description: 'Intense scattering by spongey mesophyll cell structures in healthy plant leaves.',
       agriculturalUse: 'Primary numerator for NDVI biomass vigor and leaf area index (LAI).'
     },
@@ -226,7 +226,7 @@ export const SatellitePage: React.FC = () => {
               className={`px-3 py-1 rounded-full font-medium transition ${
                 colorMode === 'cir' 
                   ? 'bg-[#f04f78] text-white shadow-sm font-semibold' 
-                  : 'text-[#6b7280] hover:text-white'
+                  : 'text-[#6b7280] hover:text-[#111827]'
               }`}
             >
               Color Infrared (CIR)
@@ -235,8 +235,8 @@ export const SatellitePage: React.FC = () => {
               onClick={() => setColorMode('true')}
               className={`px-3 py-1 rounded-full font-medium transition ${
                 colorMode === 'true' 
-                  ? 'bg-white text-black font-semibold' 
-                  : 'text-[#6b7280] hover:text-white'
+                  ? 'bg-white text-[#111827] shadow-sm font-semibold' 
+                  : 'text-[#6b7280] hover:text-[#111827]'
               }`}
             >
               True Color (RGB)
@@ -249,7 +249,7 @@ export const SatellitePage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Card 1: Total Observations */}
-        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#e2dfd7]-light transition shadow-sm">
+        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#d5d2c9] transition shadow-sm">
           <div className="flex items-center justify-between text-[#6b7280]">
             <span className="text-xs font-medium flex items-center space-x-2">
               <Satellite className="w-4 h-4 text-[#101322]" />
@@ -273,7 +273,7 @@ export const SatellitePage: React.FC = () => {
         </div>
 
         {/* Card 2: Cloud Cover */}
-        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#e2dfd7]-light transition shadow-sm">
+        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#d5d2c9] transition shadow-sm">
           <div className="flex items-center justify-between text-[#6b7280]">
             <span className="text-xs font-medium flex items-center space-x-2">
               <Sun className="w-4 h-4 text-brand-amber" />
@@ -294,7 +294,7 @@ export const SatellitePage: React.FC = () => {
         </div>
 
         {/* Card 3: Multi-spectral Bands */}
-        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#e2dfd7]-light transition shadow-sm">
+        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#d5d2c9] transition shadow-sm">
           <div className="flex items-center justify-between text-[#6b7280]">
             <span className="text-xs font-medium flex items-center space-x-2">
               <Layers className="w-4 h-4 text-brand-cyan" />
@@ -317,7 +317,7 @@ export const SatellitePage: React.FC = () => {
         </div>
 
         {/* Card 4: Mean Canopy NDVI */}
-        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#e2dfd7]-light transition shadow-sm">
+        <div className="bg-white border border-[#e2dfd7] rounded-3xl p-5 hover:border-[#d5d2c9] transition shadow-sm">
           <div className="flex items-center justify-between text-[#6b7280]">
             <span className="text-xs font-medium flex items-center space-x-2">
               <TrendingUp className="w-4 h-4 text-brand-green" />
@@ -341,7 +341,7 @@ export const SatellitePage: React.FC = () => {
       </div>
 
       {/* 3. INTERACTIVE MULTI-SPECTRAL BAND EXPLORER */}
-      <div className="bg-white border border-[#e2dfd7] rounded-3xl p-6 shadow-sm space-y-5">
+      <div id="band-explorer" className="bg-white border border-[#e2dfd7] rounded-3xl p-6 shadow-sm space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[#111827] flex items-center space-x-2">
@@ -368,7 +368,7 @@ export const SatellitePage: React.FC = () => {
                 className={`p-3 rounded-2xl border transition-all text-left relative overflow-hidden ${
                   isSelected
                     ? `bg-[#faf9f6] ${data.borderColor} ${data.glow} scale-[1.02]`
-                    : 'bg-[#faf9f6]/60 border-[#e2dfd7] hover:border-[#e2dfd7]-light hover:bg-[#faf9f6]'
+                    : 'bg-[#faf9f6]/60 border-[#e2dfd7] hover:border-[#d5d2c9] hover:bg-[#faf9f6]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -438,7 +438,7 @@ export const SatellitePage: React.FC = () => {
                     className={`px-2.5 py-1 rounded-full uppercase font-mono font-semibold transition ${
                       selectedIndex === idx
                         ? 'bg-[#101322] text-white shadow-glow-purple'
-                        : 'text-[#6b7280] hover:text-white'
+                        : 'text-[#6b7280] hover:text-[#111827]'
                     }`}
                   >
                     {idx}
@@ -510,7 +510,7 @@ export const SatellitePage: React.FC = () => {
 
           {/* Explanation Box */}
           <div className="text-xs text-[#4b5563] leading-relaxed bg-[#faf9f6] p-3.5 rounded-2xl border border-[#e2dfd7]">
-            <strong className="text-white">Remote Sensing Principle:</strong>{' '}
+            <strong className="text-[#111827]">Remote Sensing Principle:</strong>{' '}
             Healthy vegetation leaves reflect 40–50% of incoming NIR energy (Band 8, 842nm) through mesophyll light refraction, while absorbing 80–90% of red light (Band 4, 665nm) for chlorophyll photosynthesis. Contrast between these bands isolates biological vigor from soil and atmosphere.
           </div>
         </div>
@@ -538,8 +538,8 @@ export const SatellitePage: React.FC = () => {
                   onClick={() => setSimParcel(p.id as any)}
                   className={`p-2.5 rounded-xl border text-left transition ${
                     simParcel === p.id
-                      ? 'bg-[#f04f78]/15 border-brand-iris text-white shadow-sm font-semibold'
-                      : 'bg-[#faf9f6] border-[#e2dfd7] text-[#6b7280] hover:text-white hover:bg-[#faf9f6]/80'
+                      ? 'bg-[#f04f78]/10 border-[#f04f78] text-[#111827] shadow-sm font-semibold'
+                      : 'bg-[#faf9f6] border-[#e2dfd7] text-[#4b5563] hover:text-[#111827] hover:bg-[#f5f4f0]'
                   }`}
                 >
                   <div className="text-xs font-semibold truncate">{p.label}</div>
@@ -670,7 +670,7 @@ export const SatellitePage: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center space-x-1.5 text-xs font-bold text-white">
+                  <span className="flex items-center space-x-1.5 text-xs font-bold text-[#111827]">
                     <Satellite className="w-4 h-4 text-[#101322]" />
                     <span>{scene.satellite}</span>
                     <span className="text-[#6b7280] font-normal">&bull; Tile {scene.tile}</span>
@@ -708,8 +708,11 @@ export const SatellitePage: React.FC = () => {
               <div className="pt-2 border-t border-[#e2dfd7] flex items-center justify-between text-xs">
                 <span className="text-[10px] text-[#6b7280] font-mono">EPSG:32644 (UTM 44N)</span>
                 <button 
-                  onClick={() => alert(`Scene ${scene.scene_id} queued for full raster clipping.`)}
-                  className="text-[#101322] hover:text-white font-semibold flex items-center space-x-1 text-xs transition"
+                  onClick={() => {
+                    setSelectedBand('B8');
+                    document.getElementById('band-explorer')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="text-[#101322] hover:text-[#f04f78] font-semibold flex items-center space-x-1 text-xs transition"
                 >
                   <span>Inspect Bands</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
